@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buscador Exacto</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 2s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    <script>
+        // Detectar si es móvil
+        function isMobile() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+        
+        // Redirección con parámetros de caché
+        function redirectToApp() {
+            const appUrl = "https://script.google.com/macros/s/AKfycbxylNYJBU6uzxUYl7XCgRgyH-d4cCPXev7_oW1tR3oOJzkDFXbnw_AXkORBeBMnO_0Q/exec";
+            
+            if(isMobile()) {
+                // Solución especial para móviles
+                window.location.href = appUrl + "?cache=" + new Date().getTime();
+            } else {
+                window.location.href = appUrl;
+            }
+        }
+        
+        // Redirigir después de 1 segundo (para mostrar loader)
+        setTimeout(redirectToApp, 1000);
+    </script>
+</head>
+<body>
+    <h1>Cargando Buscador Exacto...</h1>
+    <div class="loader"></div>
+    <p>Si no se redirige automáticamente, <a href="#" onclick="redirectToApp()">haz clic aquí</a></p>
+</body>
+</html>
